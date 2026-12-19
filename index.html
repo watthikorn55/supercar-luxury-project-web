@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SUPER CAR LUXURY | โชว์รูมรถซูเปอร์คาร์</title>
+  <meta name="description" content="โชว์รูมจำหน่ายรถยนต์สมรรถนะสูงและรถซูเปอร์คาร์ เลือกชมรุ่นรถ คำนวณค่างวด และนัดหมายเข้าชมรถผ่านฟอร์มออนไลน์">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800;900&family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Loader: มาตรวัดรอบเครื่อง -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <svg class="gauge" viewBox="0 0 200 200">
+      <defs>
+        <linearGradient id="gGold" x1="0" y1="1" x2="1" y2="0">
+          <stop offset="0" stop-color="#8d6f12"/><stop offset=".6" stop-color="#D4AF37"/><stop offset="1" stop-color="#f6e08a"/>
+        </linearGradient>
+      </defs>
+      <path class="g-track" d="M 43.43 156.57 A 80 80 0 1 1 156.57 156.57" />
+      <path class="g-fill" id="gFill" d="M 43.43 156.57 A 80 80 0 1 1 156.57 156.57" />
+      <g id="gTicks"></g>
+      <g id="gNeedle"><path d="M100 100 L100 36" /><circle cx="100" cy="100" r="7"/></g>
+      <text x="100" y="138" class="g-num" id="gNum">0</text>
+      <text x="100" y="156" class="g-unit">RPM x 100</text>
+    </svg>
+    <div class="loader-logo">SUPER CAR <span>LUXURY</span></div>
+    <div class="loader-text" id="loaderText">กำลังสตาร์ทเครื่องยนต์…</div>
+  </div>
+
+  <div class="progress" id="progress"></div>
+  <div class="cursor-glow" id="cursorGlow"></div>
+  <div class="cursor-dot" id="cDot"></div>
+  <div class="cursor-ring" id="cRing"></div>
+  <div class="flash" id="flash"></div>
+
+  <!-- Navigation -->
+  <header class="nav" id="nav">
+    <a href="#home" class="logo">SUPER CAR <span>LUXURY</span></a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#home">หน้าแรก</a>
+      <a href="#cars">เลือกชมรถ</a>
+      <a href="#steps">ขั้นตอน</a>
+      <a href="#finance">คำนวณค่างวด</a>
+      <a href="#contact" class="nav-cta">นัดหมายเข้าชมรถ</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="เปิดเมนู" aria-expanded="false"><span></span><span></span></button>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="beam beam-l" aria-hidden="true"></div>
+      <div class="beam beam-r" aria-hidden="true"></div>
+      <div class="beam beam-c" aria-hidden="true"></div>
+      <div class="flare" aria-hidden="true"></div>
+      <div class="vignette" aria-hidden="true"></div>
+      <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="speed-lines" aria-hidden="true"></div>
+      <canvas id="heroParticles" class="hero-particles"></canvas>
+      <div class="hero-bg-text" aria-hidden="true">SUPER</div>
+      <canvas id="heroCanvas" class="hero-canvas"></canvas>
+
+      <div class="hero-copy">
+        <p class="hero-kicker">โชว์รูมจำหน่ายรถยนต์สมรรถนะสูงและรถซูเปอร์คาร์</p>
+        <h1>
+          <span class="h1-line">SUPER CAR</span>
+          <span class="h1-line gold-shimmer">LUXURY</span>
+        </h1>
+        <p class="hero-sub">เลือกชมรุ่นรถ ดูราคา คำนวณค่างวด และนัดหมายเข้าชมรถจริง<br>ครบจบในเว็บไซต์เดียว</p>
+        <div class="hero-actions">
+          <a href="#cars" class="btn btn-gold">เลือกชมรถ</a>
+          <a href="#contact" class="btn btn-ghost">นัดหมายเข้าชม</a>
+        </div>
+      </div>
+
+      <!-- แผงควบคุมรถ: สลับคัน / มาตรวัด / เร่งเครื่อง / สี -->
+      <div class="hud" id="hud">
+        <div class="hero-nav" id="heroNav">
+          <button class="nav-arrow" id="heroPrev" aria-label="คันก่อนหน้า">‹</button>
+          <div class="hero-label" aria-live="polite"><b id="heroBrand">FERRARI</b><span id="heroModel">SF90 Stradale</span></div>
+          <button class="nav-arrow" id="heroNext" aria-label="คันถัดไป">›</button>
+        </div>
+        <div class="hero-dots" id="heroDots"></div>
+        <div class="speedo">
+          <b id="speedNum">0</b><span>กม./ชม.</span>
+          <div class="speedo-bar"><i id="speedBar"></i></div>
+        </div>
+        <button class="rev-btn" id="revBtn" aria-label="กดค้างเพื่อเร่งเครื่อง">
+          <i></i><span>กดค้างเพื่อเร่ง</span>
+        </button>
+        <div class="paint" id="heroSwatches" aria-label="เลือกสีรถ"></div>
+        <p class="hud-note" id="hudNote">ลากเพื่อหมุนวงล้อโชว์รูม</p>
+      </div>
+
+      <ul class="hero-stats">
+        <li><b data-count="4">0</b><span>แบรนด์ชั้นนำ</span></li>
+        <li><b data-count="4">0</b><span>ขั้นตอนจากดูรถถึงนัดหมาย</span></li>
+        <li><b data-count="0">0</b><span>บาท ค่าสอบถาม</span></li>
+      </ul>
+
+      <div class="scroll-cue" aria-hidden="true"><i></i>เลื่อนลง</div>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>FERRARI</span><span class="star">✦</span><span>LAMBORGHINI</span><span class="star">✦</span><span>McLAREN</span><span class="star">✦</span><span>PORSCHE</span><span class="star">✦</span>
+        <span>FERRARI</span><span class="star">✦</span><span>LAMBORGHINI</span><span class="star">✦</span><span>McLAREN</span><span class="star">✦</span><span>PORSCHE</span><span class="star">✦</span>
+      </div>
+      <div class="marquee-track rev solid">
+        <span>SUPER CAR LUXURY</span><span class="star">✦</span><span>SUPER CAR LUXURY</span><span class="star">✦</span><span>SUPER CAR LUXURY</span><span class="star">✦</span><span>SUPER CAR LUXURY</span><span class="star">✦</span>
+        <span>SUPER CAR LUXURY</span><span class="star">✦</span><span>SUPER CAR LUXURY</span><span class="star">✦</span><span>SUPER CAR LUXURY</span><span class="star">✦</span><span>SUPER CAR LUXURY</span><span class="star">✦</span>
+      </div>
+    </div>
+
+    <!-- SHOWCASE -->
+    <section class="section" id="cars">
+      <div class="container">
+        <div class="sec-head reveal">
+          <h2>ตัวอย่างแบรนด์รถยนต์</h2>
+          <p>เลือกแบรนด์เพื่อดูรายละเอียดและสเปกเบื้องต้น</p>
+        </div>
+
+        <div class="tabs reveal" id="tabs" role="tablist">
+          <button class="tab active" data-car="ferrari" role="tab"><img src="images/logo-ferrari.png" alt="">FERRARI</button>
+          <button class="tab" data-car="lamborghini" role="tab"><img src="images/logo-lamborghini.png" alt="">LAMBORGHINI</button>
+          <button class="tab" data-car="mclaren" role="tab"><img src="images/logo-mclaren.png" alt="">McLAREN</button>
+          <button class="tab" data-car="porsche" role="tab"><img src="images/logo-porsche.png" alt="">PORSCHE</button>
+        </div>
+
+        <div class="showcase reveal">
+          <div class="stage-wrap" id="stageWrap">
+            <i class="corner tl"></i><i class="corner bl"></i><i class="corner br"></i>
+            <img class="photo" id="carPhoto" src="images/ferrari.jpg" alt="รถซูเปอร์คาร์ในโชว์รูม">
+            <canvas id="showCanvas"></canvas>
+
+            <div class="mode-switch" id="modeSwitch">
+              <button class="on" data-mode="photo">ภาพถ่าย</button>
+              <button data-mode="3d" id="btn3d">โมเดล 3 มิติ</button>
+            </div>
+            <div class="stage-caption" id="stageCaption"></div>
+            <div class="swatches" id="swatches" aria-label="เลือกสีรถ" hidden></div>
+          </div>
+
+          <div class="info tilt">
+            <div class="info-brand" id="infoBrand">FERRARI</div>
+            <h3 id="infoModel">SF90 Stradale</h3>
+            <p class="info-tag" id="infoTag"></p>
+            <p class="info-desc" id="infoDesc"></p>
+
+            <div class="specs">
+              <div class="spec">
+                <div class="spec-top"><span>กำลังสูงสุด</span><b id="specPower"></b></div>
+                <div class="bar"><i id="barPower"></i></div>
+              </div>
+              <div class="spec">
+                <div class="spec-top"><span>0–100 กม./ชม.</span><b id="specAcc"></b></div>
+                <div class="bar"><i id="barAcc"></i></div>
+              </div>
+              <div class="spec">
+                <div class="spec-top"><span>ความเร็วสูงสุด</span><b id="specTop"></b></div>
+                <div class="bar"><i id="barTop"></i></div>
+              </div>
+            </div>
+
+            <div class="price-box">
+              <span>ราคาตัวอย่าง (สำหรับสาธิต)</span>
+              <strong id="infoPrice"></strong>
+            </div>
+
+            <div class="info-actions">
+              <button class="btn btn-gold" id="btnCalc">คำนวณค่างวดรุ่นนี้</button>
+              <button class="btn btn-ghost" id="btnBook">นัดหมายดูรุ่นนี้</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEPS -->
+    <section class="section section-dark" id="steps">
+      <div class="container">
+        <div class="sec-head reveal">
+          <h2>เว็บไซต์ช่วยให้ลูกค้า</h2>
+          <p>จากเปิดเว็บไปจนถึงเข้าชมรถจริง ใช้เวลาไม่กี่นาที</p>
+        </div>
+        <div class="steps">
+          <article class="step tilt reveal">
+            <span class="step-no">01</span>
+            <h3>เลือกชมรุ่นรถและรายละเอียด</h3>
+            <p>ดูภาพรถ โมเดล 3 มิติ เปลี่ยนสี และเปรียบเทียบสมรรถนะได้ทันที</p>
+          </article>
+          <article class="step tilt reveal">
+            <span class="step-no">02</span>
+            <h3>ดูราคาและข้อมูลเบื้องต้น</h3>
+            <p>ราคา กำลังเครื่องยนต์ อัตราเร่ง และความเร็วสูงสุด อยู่ในหน้าเดียว</p>
+          </article>
+          <article class="step tilt reveal">
+            <span class="step-no">03</span>
+            <h3>คำนวณค่างวดโดยประมาณ</h3>
+            <p>กรอกราคารถ เงินดาวน์ และจำนวนเดือน แล้วดูค่างวดต่อเดือนทันที</p>
+          </article>
+          <article class="step tilt reveal">
+            <span class="step-no">04</span>
+            <h3>ส่งแบบฟอร์มสอบถาม / นัดหมาย</h3>
+            <p>ตรวจสอบข้อมูลของคุณก่อนส่ง แล้วทีมงานจะติดต่อกลับ</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINANCE -->
+    <section class="section" id="finance">
+      <div class="container">
+        <div class="sec-head reveal">
+          <h2>เครื่องคำนวณค่างวด</h2>
+          <p>ค่างวดโดยประมาณแบบดอกเบี้ยคงที่ (Flat Rate) ตัวเลขจริงขึ้นอยู่กับเงื่อนไขของสถาบันการเงิน</p>
+        </div>
+
+        <div class="calc reveal">
+          <div class="calc-form">
+            <label class="field">
+              <span>เลือกรุ่นรถเพื่อใส่ราคาอัตโนมัติ</span>
+              <select id="calcCar">
+                <option value="">กรอกราคาเอง</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>ราคารถ (บาท)</span>
+              <input type="number" id="calcPrice" value="20000000" min="0" step="100000" inputmode="numeric">
+            </label>
+
+            <label class="field">
+              <span>เงินดาวน์ <b id="downLabel">25%</b> = <b id="downBaht">0</b> บาท</span>
+              <input type="range" id="calcDown" min="0" max="70" step="5" value="25">
+            </label>
+
+            <div class="field-row">
+              <label class="field">
+                <span>ระยะเวลาผ่อน</span>
+                <select id="calcMonths">
+                  <option value="12">12 เดือน</option>
+                  <option value="24">24 เดือน</option>
+                  <option value="36">36 เดือน</option>
+                  <option value="48" selected>48 เดือน</option>
+                  <option value="60">60 เดือน</option>
+                  <option value="72">72 เดือน</option>
+                  <option value="84">84 เดือน</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>ดอกเบี้ย (% ต่อปี)</span>
+                <input type="number" id="calcRate" value="3.5" min="0" max="30" step="0.1">
+              </label>
+            </div>
+          </div>
+
+          <div class="calc-result tilt">
+            <span class="calc-label">ค่างวดโดยประมาณ</span>
+            <div class="calc-monthly"><b id="resMonthly">0</b><small>บาท / เดือน</small></div>
+            <dl class="calc-lines">
+              <div><dt>เงินดาวน์</dt><dd id="resDown">0</dd></div>
+              <div><dt>ยอดจัดไฟแนนซ์</dt><dd id="resFinance">0</dd></div>
+              <div><dt>ดอกเบี้ยรวม</dt><dd id="resInterest">0</dd></div>
+              <div><dt>ยอดชำระรวมทั้งหมด</dt><dd id="resTotal">0</dd></div>
+            </dl>
+            <button class="btn btn-gold btn-block" id="btnCalcBook">นัดหมายเพื่อสอบถามแผนผ่อน</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section section-dark" id="contact">
+      <div class="container">
+        <div class="sec-head reveal">
+          <h2>นัดหมายเข้าชมรถ</h2>
+          <p>กรอกข้อมูลด้านล่าง ระบบจะสรุปให้ตรวจสอบก่อนส่งทุกครั้ง</p>
+        </div>
+
+        <div class="contact">
+          <form class="form reveal" id="bookForm" novalidate>
+            <div class="field-row">
+              <label class="field">
+                <span>ชื่อ-นามสกุล</span>
+                <input type="text" id="fName" name="name" autocomplete="name" placeholder="เช่น สมชาย ใจดี">
+                <em class="err" data-for="fName"></em>
+              </label>
+              <label class="field">
+                <span>เบอร์โทรศัพท์</span>
+                <input type="tel" id="fPhone" name="phone" autocomplete="tel" inputmode="numeric" placeholder="08x-xxx-xxxx" maxlength="12">
+                <em class="err" data-for="fPhone"></em>
+              </label>
+            </div>
+
+            <label class="field">
+              <span>รุ่นรถที่สนใจ</span>
+              <select id="fCar" name="car">
+                <option value="">เลือกรุ่นรถ</option>
+              </select>
+              <em class="err" data-for="fCar"></em>
+            </label>
+
+            <div class="field-row">
+              <label class="field">
+                <span>วันที่ต้องการเข้าชม</span>
+                <input type="date" id="fDate" name="date">
+                <em class="err" data-for="fDate"></em>
+              </label>
+              <label class="field">
+                <span>ช่วงเวลา</span>
+                <select id="fTime" name="time">
+                  <option value="">เลือกช่วงเวลา</option>
+                  <option>10:00 – 12:00 น.</option>
+                  <option>13:00 – 15:00 น.</option>
+                  <option>15:00 – 18:00 น.</option>
+                </select>
+                <em class="err" data-for="fTime"></em>
+              </label>
+            </div>
+
+            <label class="field">
+              <span>ข้อความเพิ่มเติม (ไม่บังคับ)</span>
+              <textarea id="fMsg" name="message" rows="3" placeholder="เช่น สนใจทดลองขับ หรืออยากทราบโปรโมชันผ่อน"></textarea>
+            </label>
+
+            <label class="check">
+              <input type="checkbox" id="fConsent">
+              <span>ยินยอมให้ทีมงานติดต่อกลับตามข้อมูลที่กรอก</span>
+            </label>
+            <em class="err" data-for="fConsent"></em>
+
+            <button type="submit" class="btn btn-gold btn-block">ตรวจสอบข้อมูลก่อนส่ง</button>
+          </form>
+
+          <aside class="contact-side reveal">
+            <h3>หลังส่งฟอร์ม</h3>
+            <ol>
+              <li><b>ทีมงานติดต่อกลับ</b><span>ตามเบอร์โทรศัพท์ที่คุณกรอก</span></li>
+              <li><b>ยืนยันวัน–เวลา</b><span>และเตรียมรถรุ่นที่คุณสนใจไว้ให้</span></li>
+              <li><b>เข้าชมรถจริงที่โชว์รูม</b><span>ดูรถคันจริง พร้อมสอบถามแผนผ่อน</span></li>
+            </ol>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+
+  </main>
+
+  <footer class="footer">
+    <div class="footer-logo">SUPER CAR <span>LUXURY</span></div>
+    <p>เว็บไซต์โชว์รูมรถซูเปอร์คาร์ จัดทำโดย นายวัทธิกร นันนี ชั้น ป.วส.1</p>
+    <p class="footer-note">ราคาและข้อมูลสมรรถนะบนเว็บไซต์นี้เป็นตัวอย่างสำหรับงานนำเสนอ</p>
+    <p class="footer-note">โมเดล 3 มิติ (Sketchfab): Ferrari 458 Italia โดย vicent091036 · Lamborghini Reventón Roadster โดย DisneyCars (CC BY 4.0) · McLaren 720S LB โดย Outlaw Games (CC BY-NC 4.0) · Porsche 911 Carrera 4S โดย Karol Miklas (CC BY-SA 4.0) · ปรับขนาดไฟล์เพื่อใช้บนเว็บ</p>
+  </footer>
+
+  <!-- Confirm modal -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-step" id="modalReview">
+        <h3 id="modalTitle">สรุปการนัดหมาย</h3>
+        <p class="modal-lead">ตรวจสอบข้อมูลให้ถูกต้องก่อนส่ง</p>
+        <dl class="summary" id="summary"></dl>
+        <div class="modal-actions">
+          <button class="btn btn-ghost" data-close>กลับไปแก้ไข</button>
+          <button class="btn btn-gold" id="btnConfirm">ยืนยันและส่งข้อมูล</button>
+        </div>
+      </div>
+
+      <div class="modal-step" id="modalDone" hidden>
+        <div class="done-icon">✓</div>
+        <h3>ส่งข้อมูลเรียบร้อย</h3>
+        <p class="modal-lead">ทีมงานจะติดต่อกลับตามเบอร์ที่คุณกรอก</p>
+        <div class="ref">รหัสนัดหมาย <b id="refCode">SCL-000000</b></div>
+        <div class="modal-actions">
+          <button class="btn btn-gold" data-close>ปิดหน้าต่าง</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <!-- Three.js + ตัวโหลดโมเดล (GLTF/Draco) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/DRACOLoader.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/libs/meshopt_decoder.js"></script>
+  <!-- ไฟล์โมเดล Ferrari ฝังเป็น base64 เพื่อให้เปิดจากไฟล์ในเครื่องได้โดยไม่ติดข้อจำกัดของเบราว์เซอร์ -->
+  <script src="ferrari-model.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
